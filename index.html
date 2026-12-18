@@ -25,7 +25,9 @@
     --azure:#2E8FC4;      /* azzurro - accento primario */
     --azure-light:#9AD8F0;/* azzurro chiaro - glow / highlight */
     --paper:#EEF6FA;      /* carta azzurrina - fondo chiaro */
-    --steel:#7FA0B6;      /* grigio-blu - testo secondario su scuro */
+    --steel:#9ABBCE;      /* grigio-blu - testo secondario su scuro (contrasto >= 5.8:1) */
+    --azure-deep:#1C6A99; /* azzurro per testo su fondo chiaro (contrasto 5.4:1 su paper) */
+    --steel-deep:#4A6A80; /* grigio-blu per testo su fondo chiaro (contrasto 5.2:1 su paper) */
     --text-dark:#0F2436;  /* testo scuro su fondo chiaro */
     --line-dark: rgba(154,216,240,0.22);
     --line-light: rgba(15,36,54,0.14);
@@ -66,7 +68,7 @@
     font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.22em;
     text-transform:uppercase; color:var(--azure-light); margin-bottom:22px; display:block;
   }
-  .eyebrow.dark{color:var(--azure);}
+  .eyebrow.dark{color:var(--azure-deep);}
 
   h1.hero-title{
     font-family:'Lora', serif; font-weight:500; font-size:clamp(24px,3.2vw,44px);
@@ -111,7 +113,7 @@
   .logo-fixed img{height:34px; width:auto; filter:brightness(0) invert(1); opacity:.92;}
   .logo-fixed.on-light img{filter:none; opacity:1;}
   .logo-fixed span{font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.16em; color:var(--azure-light); text-transform:uppercase;}
-  .logo-fixed.on-light span{color:var(--azure);}
+  .logo-fixed.on-light span{color:var(--azure-deep);}
 
   /* ---- Navigazione a puntini (il filo delle sedute) ---- */
   .dotnav{position:fixed; right:38px; top:50%; transform:translateY(-50%); z-index:20; display:flex; flex-direction:column; align-items:flex-end; gap:15px;}
@@ -123,13 +125,13 @@
   }
   .dotnav button .idx{
     font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.06em;
-    color:var(--azure-light); opacity:.4; transition:opacity .3s ease, font-size .3s ease;
+    color:var(--azure-light); opacity:.75; transition:opacity .3s ease, font-size .3s ease;
   }
   .dotnav button .tick{
     display:inline-block; width:10px; height:1px; background:var(--azure-light);
-    opacity:.4; transition:width .3s ease, opacity .3s ease;
+    opacity:.6; transition:width .3s ease, opacity .3s ease;
   }
-  .dotnav button:hover .idx, .dotnav button:hover .tick{opacity:.75;}
+  .dotnav button:hover .idx, .dotnav button:hover .tick{opacity:1;}
   .dotnav button.active .idx{opacity:1; font-size:13px;}
   .dotnav button.active .tick{width:24px; opacity:1;}
   .dotnav button .lbl{
@@ -138,7 +140,7 @@
   }
   .dotnav button.active .lbl{opacity:1; max-width:220px;}
   .dotnav.on-light button{filter:none;}
-  .dotnav.on-light button .idx, .dotnav.on-light button .tick, .dotnav.on-light button .lbl{color:var(--azure); opacity:1;}
+  .dotnav.on-light button .idx, .dotnav.on-light button .tick, .dotnav.on-light button .lbl{color:var(--azure-deep); opacity:1;}
   .dotnav.on-light button:hover .idx, .dotnav.on-light button:hover .tick{opacity:1;}
 
   /* ---- scroll hint ---- */
@@ -153,8 +155,8 @@
     position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:5;
     display:flex; align-items:center; gap:8px;
     background:none; border:none; cursor:pointer; padding:0;
-    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.16em; color:var(--azure);
-    text-transform:uppercase; opacity:.65; transition:opacity .25s ease;
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.16em; color:var(--azure-deep);
+    text-transform:uppercase; opacity:1; transition:opacity .25s ease;
   }
   .back-home:hover, .back-home:focus-visible{opacity:1;}
   .back-home svg{width:16px; height:16px;}
@@ -179,9 +181,9 @@
   .area-modal-backdrop{
     position:fixed; inset:0; background:rgba(8,16,26,.72); backdrop-filter:blur(3px);
     display:flex; align-items:center; justify-content:center; padding:24px; z-index:100;
-    opacity:0; pointer-events:none; transition:opacity .3s ease;
+    opacity:0; pointer-events:none; visibility:hidden; transition:opacity .3s ease, visibility 0s linear .3s;
   }
-  .area-modal-backdrop.open{opacity:1; pointer-events:auto;}
+  .area-modal-backdrop.open{opacity:1; pointer-events:auto; visibility:visible; transition:opacity .3s ease, visibility 0s;}
   .area-modal-box{
     background:var(--ink); border:1px solid var(--line-dark); border-radius:10px;
     max-width:560px; width:100%; max-height:80vh; overflow-y:auto;
@@ -211,7 +213,7 @@
   /* ---- Contatti ---- */
   .contact-grid{display:grid; grid-template-columns:1fr; gap:0; width:100%; max-width:560px;}
   .info-row{padding:16px 0; border-bottom:1px solid var(--line-light);}
-  .info-row .k{font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--azure); display:block; margin-bottom:6px;}
+  .info-row .k{font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--azure-deep); display:block; margin-bottom:6px;}
   .info-row .v{font-size:16px; color:var(--text-dark);}
 
   @media (max-width:820px){
@@ -366,7 +368,7 @@
               <a href="mailto:info@elenapetraroli.it" class="cta on-light">Contattami</a>
               <a class="cta on-light" id="mapCta" href="https://www.google.com/maps/search/?api=1&query=Via+Imbriani+17%2C+73100+Lecce" target="_blank" rel="noopener">Come raggiungermi ↗</a>
             </div>
-            <div style="margin-top:34px; font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.08em; color:var(--steel); text-align:center;">
+            <div style="margin-top:34px; font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.08em; color:var(--steel-deep); text-align:center;">
               <a href="https://www.iubenda.com/privacy-policy/88397155" class="iubenda-noiframe iubenda-embed" title="Privacy Policy" style="color:inherit; text-decoration:underline;">Privacy Policy</a>
               &nbsp;·&nbsp;
               <a href="https://www.iubenda.com/privacy-policy/88397155/cookie-policy" class="iubenda-noiframe iubenda-embed" title="Cookie Policy" style="color:inherit; text-decoration:underline;">Cookie Policy</a>
@@ -384,11 +386,11 @@
 
 </div>
 
-<div class="area-modal-backdrop" id="areaModalBackdrop">
-  <div class="area-modal-box" role="dialog" aria-modal="true" aria-labelledby="areaModalTitle">
+<div class="area-modal-backdrop" id="areaModalBackdrop" aria-hidden="true">
+  <div class="area-modal-box" role="dialog" aria-modal="true" aria-label="Area di intervento" aria-labelledby="areaModalTitle" tabindex="-1">
     <button class="area-modal-close" id="areaModalClose" aria-label="Chiudi">&times;</button>
     <span class="area-modal-num" id="areaModalNum"></span>
-    <h3 class="area-modal-title" id="areaModalTitle"></h3>
+    <h3 class="area-modal-title" id="areaModalTitle">Area di intervento</h3>
     <div class="area-modal-body" id="areaModalBody"></div>
   </div>
 </div>
@@ -447,11 +449,17 @@
     areaModalNum.textContent = `0${index+1}/08 · Le aree di intervento`;
     areaModalTitle.textContent = area.nome;
     areaModalBody.innerHTML = area.testo.map(p => `<p>${p}</p>`).join('');
+    lastTile = document.activeElement;
+    areaModalBackdrop.setAttribute('aria-hidden','false');
     areaModalBackdrop.classList.add('open');
     areaModalClose.focus();
   }
+  let lastTile = null;
   function closeAreaModal(){
+    if(!areaModalBackdrop.classList.contains('open')) return;
     areaModalBackdrop.classList.remove('open');
+    areaModalBackdrop.setAttribute('aria-hidden','true');
+    if(lastTile && lastTile.focus) lastTile.focus();
   }
   areaModalClose.addEventListener('click', closeAreaModal);
   areaModalBackdrop.addEventListener('click', (e)=>{ if(e.target === areaModalBackdrop) closeAreaModal(); });
